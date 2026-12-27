@@ -22,7 +22,6 @@ This repo is an operating model for that problem. Treat each recurring domain as
 - [scripts/incident_desk.py](scripts/incident_desk.py) - failure log with severity, dedupe, escalation, lessons
 - [scripts/grievance_forum.py](scripts/grievance_forum.py) - structured complaints about management, no retaliation
 - [scripts/product_performance.py](scripts/product_performance.py) - scorecard, promote/demote pairing, anti-Goodhart caps
-- [PUBLISH.md](PUBLISH.md) - checklist for publishing this repo and a companion blog post
 
 ## Adopt it in a weekend
 
@@ -52,4 +51,4 @@ Savings figures in the paper are estimates until measured over weeks. Small effi
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Change the copyright holder to your name before publishing.
+MIT. See [LICENSE](LICENSE).

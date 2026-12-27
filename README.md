@@ -12,6 +12,7 @@ This repo is an operating model for that problem. Treat each recurring domain as
 ## What is here
 
 - [WHITEPAPER.md](WHITEPAPER.md) - the full paper, about 5,500 words
+- [MEMFS-ASSESSMENT.md](MEMFS-ASSESSMENT.md) - MemFS pattern assessment: borrow the git audit trail, rollback and doctor audit, skip the migration
 - [assets/agent-operations-workflow.png](assets/agent-operations-workflow.png) - workflow flowchart (SVG version alongside)
 - [SHOWCASE.md](SHOWCASE.md) - ten genericised use cases, win points, demo script and FAQ
 - [templates/product-intake.md](templates/product-intake.md) - the intake every new use case must pass

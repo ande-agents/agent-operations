@@ -17,12 +17,14 @@ This repo is an operating model for that problem. Treat each recurring domain as
 - [SHOWCASE.md](SHOWCASE.md) - ten genericised use cases, win points, demo script and FAQ
 - [templates/product-intake.md](templates/product-intake.md) - the intake every new use case must pass
 - [templates/handoff-note.md](templates/handoff-note.md) - shift handoff format, distilled to 1-2k tokens
+- [templates/parked-blockers.md](templates/parked-blockers.md) - parked-blocker registry and report gate: PM ownership, incoming QA verification, fail-closed checks
 - [templates/scorecard.md](templates/scorecard.md) - performance weights and pay bands
 - [templates/incident-log.md](templates/incident-log.md) - generic incident examples with severity levels
 - [templates/grievance-log.md](templates/grievance-log.md) - generic grievance examples
 - [scripts/incident_desk.py](scripts/incident_desk.py) - failure log with severity, dedupe, escalation, lessons
 - [scripts/grievance_forum.py](scripts/grievance_forum.py) - structured complaints about management, no retaliation
 - [scripts/product_performance.py](scripts/product_performance.py) - scorecard, promote/demote pairing, anti-Goodhart caps
+- [scripts/repeat_blocker_check.py](scripts/repeat_blocker_check.py) - deterministic repeat-blocker checker: SUPPRESS parked repeats, REPORT new or retry-reached, UNKNOWN fail-closed, report-gate FAIL
 
 ## Adopt it in a weekend
 

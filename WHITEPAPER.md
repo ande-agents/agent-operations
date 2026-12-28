@@ -79,6 +79,8 @@ Each product is staffed with four roles. These are functions, not separate model
 | Engineer | Scripts, parsers, checkers, schedulers, watchers | One-time build, near-zero per run |
 | QA | Deduplication, verification, freshness checks, proof of completion | Should be scripted wherever possible |
 
+A correction from auditing this model in operation: naming the four roles is not the same as enforcing them. In most lanes the PM and QA hats turned out to be persona-level, present in role descriptions but absent from the recurring instructions, so the same worker executed and graded itself by default. Roles are not functionality until they are wired into the scheduled instructions, the handoff format and deterministic checks. The fix is in section 9: explicit lane PM ownership of the parked-blocker list, watermark and report quality, a separate incoming-shift QA verification pass, and a checker that fails closed.
+
 Team size follows judgment load and cadence. A small product is PM-light plus a script plus spot QA. A medium product has regular analyst work, engineer automation, and a QA gate. A large product runs daily or more often with heavy judgment; it requires explicit justification, and a healthy portfolio has very few of them. The staffing question is diagnostic: a product that is overstaffed on cadence but understaffed on QA tooling is the classic signature of waste, because it runs often and verifies by reasoning instead of by code.
 
 Sprint products exist for a dated outcome and declare their expiry at creation. On expiry, budget transfers to a named successor, records archive, schedules are removed, and the lane closes. Zombie products are a predictable cost of setups without sunsets.
@@ -179,6 +181,8 @@ Guardrails are part of the architecture, not an afterthought. Approval gates sep
 
 QA is mostly deterministic: deduplication before action, reconciliation of numbers that must agree, freshness and account checks, and proof that an action actually happened rather than being reported as intended. Status honesty is a QA property. A system that claims tracking it does not have, or reports stale state as current, destroys the trust that makes delegation possible. Where verification is impossible, the report says so plainly.
 
+The smallest enforced gate that closes the persona-level QA gap is a deterministic repeat-blocker checker, because the most common QA failure in recurring runs is re-checking and re-reporting a blocker that is already known and parked until a retry date. The checker reads the lane's parked registry and returns one of four verdicts: SUPPRESS a parked repeat before its retry date, so it is neither re-checked nor re-reported; REPORT a new blocker or one whose retry date has been reached; UNKNOWN when the registry is missing or unparseable, failing closed rather than claiming a clean run; and REPORT-GATE FAIL when the finished report itself repeats a parked blocker. The lane PM owns the parked list, the watermark and report quality. A separate incoming-shift QA pass verifies the handoff and registry before acting. A repeat that slips through goes to the incident desk with a one-line lesson, and the main channel sees exceptions only. The gate is appended to the recurring instructions themselves, inside existing platform and QA budget shares: no new lane, schedule, role or spend. It is tested on known cases before it is trusted, including the live parked case, because a known-case test is what catches matcher bugs that reasoning review misses. The reference implementation is `scripts/repeat_blocker_check.py`, with the registry format in `templates/parked-blockers.md`.
+
 Reflection closes the loop: failed runs produce one-line lessons in the operating rules, the Reflexion pattern at organisational scale. The next four sections describe the management layer that operationalises that loop.
 
 ### 10. The incident desk: failures as a managed channel
@@ -248,7 +252,8 @@ Product / shift type / timestamp:
 State: where things stand in two or three lines
 Done this shift: outcomes only, with identifiers or receipts
 Next: the single next action and what triggers it
-Blockers: parked items and retry dates
+Blockers: parked items, retry dates and checker verdicts (SUPPRESS / REPORT / UNKNOWN)
+QA verification: incoming shift verifies handoff, parked registry and report gate separately
 Watermarks: last-checked timestamps, log positions
 Do-not-repeat: exclusions, already-contacted, already-applied, dead ends
 Open questions: only real decisions for the human

@@ -14,7 +14,9 @@ One bounded run, fresh context. The outgoing shift writes this note, distilled t
 
 **Next:** the single next action, and who owns it.
 
-**Blockers:** what is stuck, since when, retry date if parked.
+**Blockers:** what is stuck, since when, retry date if parked. Parked repeats are checked against the lane's parked registry (see parked-blockers.md): SUPPRESS before the retry date, REPORT when new or retry reached, UNKNOWN fail-closed if the registry cannot be read.
+
+**QA verification:** incoming shift verifies this handoff, the parked registry and the report gate as a separate pass. The outgoing shift never grades its own work; a repeat that slips through becomes an incident with a lesson.
 
 **Watermarks:** last checked timestamps, IDs or positions, so the next shift diffs instead of re-reading.
 

@@ -25,7 +25,7 @@ This repo is an operating model for that problem. Treat each recurring domain as
 - [scripts/grievance_forum.py](scripts/grievance_forum.py) - structured complaints about management, no retaliation
 - [scripts/product_performance.py](scripts/product_performance.py) - scorecard, promote/demote pairing, anti-Goodhart caps
 - [scripts/repeat_blocker_check.py](scripts/repeat_blocker_check.py) - deterministic repeat-blocker checker: SUPPRESS parked repeats, REPORT new or retry-reached, UNKNOWN fail-closed, report-gate FAIL
-- [job-hunt/README.md](job-hunt/README.md) - usable referral-first job hunt templates: Tier A/B/C scoring with a 24-hour referral hold, referral and application logs, verified story bank, outreach placeholders, quiet-watch log, and a guardrail checker script. Honest status: process running, results pending
+- [Job Hunt Pipeline](https://github.com/ande-agents/job-hunt-pipeline) - worked example built on this operating system: usable referral-first job hunt templates with Tier A/B/C scoring, a 24-hour referral hold, referral and application logs, verified story bank, outreach placeholders, quiet-watch log, and a guardrail checker script. Honest status: process running, results pending
 
 ## Adopt it in a weekend
 
